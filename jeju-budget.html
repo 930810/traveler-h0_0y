@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제주 가족여행 분담금</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+      color: #172c36;
+      background: #eef4f2;
+      font-synthesis: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: clamp(1rem, 5vw, 3rem);
+    }
+
+    main {
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: clamp(1.1rem, 5vw, 2.25rem);
+      background: #fff;
+      border: 1px solid #d9e5e0;
+      border-top: 4px solid #1a6260;
+      border-radius: 1rem;
+      box-shadow: 0 16px 45px #223d3510;
+    }
+
+    h1 {
+      margin: 0 0 1.4rem;
+      font-size: clamp(1.45rem, 5.2vw, 2rem);
+      line-height: 1.25;
+      letter-spacing: -0.045em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 0.53rem 0.7rem;
+      font-size: 1rem;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    thead th {
+      background: #e6f0ed;
+      color: #234c47;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    thead th:first-child { border-radius: 0.45rem 0 0 0.45rem; }
+    thead th:last-child { border-radius: 0 0.45rem 0.45rem 0; }
+
+    tbody tr { border-bottom: 1px solid #e4ebe8; }
+    tbody tr:last-child { border-bottom: 0; }
+    tbody th { font-weight: 500; }
+    th:last-child, td { text-align: right; }
+    td { font-weight: 700; white-space: nowrap; }
+    .refund { color: #136763; }
+    .zero { color: #55696b; }
+    #message, noscript { color: #9c341b; }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <h1 id="title">제주 가족여행 분담금</h1>
+    <table id="settlement" aria-labelledby="title" hidden>
+      <thead>
+        <tr><th scope="col">참석자</th><th scope="col">예상 납부·환급액</th></tr>
+      </thead>
+      <tbody id="amounts"></tbody>
+    </table>
+    <p id="message" role="alert" hidden></p>
+    <noscript>분담금을 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+  </main>
+
+  <!--
+    예산 수정은 아래 expenses에서 해당 항목의 amount 숫자를 바꾸면 됩니다. 단위는 원입니다.
+    비용을 추가할 때는 기존 항목과 같이 label, group, amount를 입력하세요.
+    개인이 선결제한 항목에는 paidBy에 참석자 초성을 적습니다.
+    GitHub Pages에서 사용하는 같은 파일 경로에 변경 내용을 커밋하면 배포 후 반영됩니다.
+  -->
+  <script type="application/json" id="budget-data">
+{
+  "participants": [
+    {"name":"ㄱㅅㅅ"},
+    {"name":"ㄱㅁㅈ"},
+    {"name":"ㄱㅈㄷ"},
+    {"name":"할머니","exempt":true},
+    {"name":"ㄴㅈㅎ"},
+    {"name":"ㄴㅎㅅ"},
+    {"name":"ㅈㅎㅅ"},
+    {"name":"ㄴㅇㅈ"},
+    {"name":"ㄱㅎㅇ"},
+    {"name":"ㄱㅎㅈ"},
+    {"name":"ㄴㅈㅅ"},
+    {"name":"ㄱㅈㄱ","skipDecember31Meals":true}
+  ],
+  "expenses": [
+    {"label":"렌트비용(2호차) - 카니발 9인승","group":"공동","amount":175648,"paidBy":"ㄴㅎㅅ"},
+    {"label":"렌트비용(1호차) - 스타리아 9인승","group":"공동","amount":188419,"paidBy":"ㄱㅈㄷ"},
+    {"label":"할머니 항공권","group":"공동","amount":155748,"paidBy":"ㄱㅈㄷ"},
+    {"label":"주유비","group":"공동","amount":200000},
+    {"label":"장보기 공용물품(생수 등)","group":"공동","amount":100000},
+    {"label":"할머니 30일 여행비","group":"공동","amount":100000},
+    {"label":"31일 점심식대","group":"12/31 점심·카페","amount":220000},
+    {"label":"31일 저녁식대(큰솔가흑돼지)","group":"12/31 저녁","amount":450000},
+    {"label":"31일 카페 값","group":"12/31 점심·카페","amount":110000},
+    {"label":"1일 아침식대","group":"식비·커피","amount":180000},
+    {"label":"1일 점심식대","group":"식비·커피","amount":180000},
+    {"label":"1일 저녁식대 (방어 + 장보기)","group":"식비·커피","amount":400000},
+    {"label":"1일 카페 값","group":"식비·커피","amount":120000},
+    {"label":"2일 아침식대","group":"식비·커피","amount":180000},
+    {"label":"2일 점심식대(고집돌)","group":"식비·커피","amount":463000},
+    {"label":"2일 카페 값","group":"식비·커피","amount":120000},
+    {"label":"관광지 입장권 (31~2일)","group":"입장권","amount":600000},
+    {"label":"사진","group":"공동","amount":350000}
+  ]
+}
+  </script>
+
+  <script>
+    function distribute(amount, participants, addShare) {
+      if (amount === 0) return;
+      if (participants.length === 0) throw new Error("분담 인원을 확인해 주세요.");
+
+      const share = Math.floor(amount / participants.length);
+      const remainder = amount - share * participants.length;
+      participants.forEach((person, index) => {
+        addShare(person, share + (index < remainder ? 1 : 0));
+      });
+    }
+
+    function calculateSettlement({ participants, expenses }) {
+      const amountByPerson = new Map(participants.map(({ name }) => [name, 0]));
+      if (amountByPerson.size !== participants.length || amountByPerson.has("")) {
+        throw new Error("참석자 표기를 확인해 주세요.");
+      }
+
+      const december31 = participants.filter((person) => !person.skipDecember31Meals);
+      const payers = participants.filter((person) => !person.exempt);
+      const sharedGroups = new Map([
+        ["식비·커피", participants],
+        ["12/31 점심·카페", december31],
+        ["12/31 저녁", december31],
+        ["입장권", participants]
+      ]);
+      const totals = new Map([["공동", 0]]);
+      for (const group of sharedGroups.keys()) totals.set(group, 0);
+
+      for (const { label, group, amount, paidBy } of expenses) {
+        if (!Number.isSafeInteger(amount)) throw new Error(label + " 금액을 원 단위 숫자로 입력해 주세요.");
+        if (!totals.has(group)) throw new Error(label + "의 분담 구분을 확인해 주세요.");
+        totals.set(group, totals.get(group) + amount);
+        if (paidBy) {
+          if (!amountByPerson.has(paidBy)) throw new Error(label + "의 선결제자를 확인해 주세요.");
+          amountByPerson.set(paidBy, amountByPerson.get(paidBy) - amount);
+        }
+      }
+
+      let common = totals.get("공동");
+      const add = ({ name }, amount) => amountByPerson.set(name, amountByPerson.get(name) + amount);
+      for (const [group, eligible] of sharedGroups) {
+        distribute(totals.get(group), eligible, (person, amount) => {
+          if (person.exempt) common += amount;
+          else add(person, amount);
+        });
+      }
+      distribute(common, payers, add);
+      return amountByPerson;
+    }
+
+    try {
+      const data = JSON.parse(document.getElementById("budget-data").textContent);
+      const settlements = calculateSettlement(data);
+      const number = new Intl.NumberFormat("ko-KR");
+      const rows = document.createDocumentFragment();
+
+      for (const [name, amount] of settlements) {
+        const row = document.createElement("tr");
+        const person = document.createElement("th");
+        const balance = document.createElement("td");
+        person.scope = "row";
+        person.textContent = name;
+        balance.textContent = (amount < 0 ? "환급 " : "") + number.format(Math.abs(amount)) + "원";
+        if (amount < 0) balance.className = "refund";
+        if (amount === 0) balance.className = "zero";
+        row.append(person, balance);
+        rows.append(row);
+      }
+
+      document.getElementById("amounts").replaceChildren(rows);
+      document.getElementById("settlement").hidden = false;
+    } catch (error) {
+      const message = document.getElementById("message");
+      message.textContent = "분담금을 계산할 수 없습니다. " + error.message;
+      message.hidden = false;
+    }
+  </script>
+</body>
+</html>
